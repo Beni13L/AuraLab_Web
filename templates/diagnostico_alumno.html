@@ -47,12 +47,10 @@
             {% for r in respuestas %}
             <div class="card shadow-sm border-0 mb-3 p-3 {% if r.es_correcta %} border-start border-success border-5 {% else %} border-start border-danger border-5 {% endif %}">
                 <p class="fw-bold mb-2">{{ r.texto_pregunta }}</p>
-                <div class="d-flex justify-content-between small">
-                    <span class="text-muted">Tu respuesta: <strong class="{% if r.es_correcta %} text-success {% else %} text-danger {% endif %}">{{ r.respuesta_elegida }}</strong></span>
-                    {% if not r.es_correcta %}
-                    <span class="text-muted">Correcta: <strong class="text-success">{{ r.respuesta_correcta }}</strong></span>
-                    {% endif %}
-                </div>
+                <p class="small mb-1"><span class="text-muted">Tu respuesta:</span> <strong class="{% if r.es_correcta %} text-success {% else %} text-danger {% endif %}">{{ r.tu_respuesta_txt }}</strong></p>
+                {% if not r.es_correcta %}
+                <p class="small mb-0"><span class="text-muted">Correcta:</span> <strong class="text-success">{{ r.correcta_txt }}</strong></p>
+                {% endif %}
             </div>
             {% endfor %}
             {% else %}

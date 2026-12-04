@@ -706,6 +706,17 @@ def diagnostico_alumno(pin):
                 WHERE r.codigo_sala = %s AND r.id_alumno = %s
             """, (pin, id_usuario))
             respuestas = cursor.fetchall()
+            # Texto completo de cada inciso: antes el alumno solo veia la letra
+            # (A/B/C/D) y no podia memorizar cual era la respuesta correcta.
+            for r in respuestas:
+                textos = {'A': r.get('opcion_a'), 'B': r.get('opcion_b'),
+                          'C': r.get('opcion_c'), 'D': r.get('opcion_d')}
+                letra_e = (r.get('respuesta_elegida') or '').strip().upper()
+                letra_c = (r.get('respuesta_correcta') or '').strip().upper()
+                r['tu_respuesta_txt'] = (f"{letra_e}) {textos[letra_e] or ''}" if letra_e in textos
+                                         else (r.get('respuesta_elegida') or ''))
+                r['correcta_txt'] = (f"{letra_c}) {textos[letra_c] or ''}" if letra_c in textos
+                                    else (r.get('respuesta_correcta') or ''))
     conexion.close()
     return render_template('diagnostico_alumno.html', pin=pin, respuestas=respuestas,
                            aciertos=aciertos, total=total, publicado=publicado)
