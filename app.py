@@ -684,13 +684,15 @@ def diagnostico_alumno(pin):
         sala = cursor.fetchone()
         publicado = bool(sala['resultados_publicados']) if sala else False
 
-        # Calificación: visible siempre (no revela qué preguntas fallaron)
+        # Calificación: visible siempre (no revela qué preguntas fallaron).
+        # Las no contestadas cuentan como malas: el total son TODAS las
+        # preguntas del examen, igual que en el radar del maestro.
         cursor.execute("""
-            SELECT COUNT(*) AS total,
+            SELECT (SELECT COUNT(*) FROM Preguntas_Flash WHERE codigo_sala = %s) AS total,
                    COALESCE(SUM(CASE WHEN es_correcta = 1 THEN 1 ELSE 0 END), 0) AS aciertos
             FROM Respuestas_Flash
             WHERE codigo_sala = %s AND id_alumno = %s
-        """, (pin, id_usuario))
+        """, (pin, pin, id_usuario))
         conteo = cursor.fetchone()
         aciertos = conteo['aciertos']
         total = conteo['total']
