@@ -96,7 +96,7 @@
                         <h3 class="text-primary fw-bold mb-2" style="letter-spacing: 2px; background: #fff; padding: 10px; border-radius: 8px; border: 1px dashed #4a90e2;">{{ grupo.codigo_invitacion }}</h3>
                         <a href="/generar_codigo_clase/{{ grupo.id_grupo }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-repeat"></i> Cambiar Código</a>
                     {% else %}
-                        <a href="/generar_codigo_clase/{{ grupo.id_grupo }}" class="btn btn-primary fw-bold px-4 mt-2"><i class="bi bi-magic"></i> Generar Código (ALUM-XXXX)</a>
+                        <a href="/generar_codigo_clase/{{ grupo.id_grupo }}" class="btn btn-primary fw-bold px-4 mt-2">Generar Código (ALUM-XXXX)</a>
                     {% endif %}
                 </div>
             </div>
@@ -105,7 +105,7 @@
             <div class="card h-100 shadow-sm border-0" style="border-left: 5px solid #ffc107;">
                 <div class="card-body text-center bg-light" style="border-radius: 0 12px 12px 0;">
                     <img src="{{ url_for('static', filename='img/marca-agua-azul-marino.png') }}" alt="" class="wm-card">
-                    <h6 class="fw-bold text-muted text-uppercase mb-2"><i class="bi bi-lightning-charge-fill text-warning"></i> Evaluación Flash (Rápida)</h6>
+                    <h6 class="fw-bold text-muted text-uppercase mb-2">Evaluación Flash (Rápida)</h6>
                     <p class="text-muted small" style="min-height: 40px;">Genera un PIN temporal. Úsalo proyectándolo en clase para un radar de dudas instantáneo.</p>
                     
                     <button type="button" class="btn btn-warning fw-bold text-dark px-4 mt-2" data-bs-toggle="modal" data-bs-target="#modalPrepararFlash">
@@ -202,7 +202,7 @@
                                     <!-- Botón para lanzar el examen de este parcial específico a los alumnos inscritos -->
                                     <form action="/lanzar_examen_parcial/{{ grupo.id_grupo }}/{{ p_nombre }}" method="POST" class="d-inline" onclick="event.stopPropagation();">
                                      <button type="submit" class="btn btn-success btn-sm me-3 shadow-sm" onclick="return confirm('¿Lanzar el examen de {{ p_nombre }} a los alumnos inscritos?');">
-                                       <i class="bi bi-rocket-takeoff-fill"></i> Lanzar Examen a Inscritos
+                                       Lanzar Examen a Inscritos
                                      </button>
                                     </form>
                                     <i class="bi bi-chevron-down"></i>
@@ -449,7 +449,7 @@
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
         <div class="modal-content border-0 shadow" style="border-radius: 16px;">
             <div class="modal-header bg-warning border-bottom-0 pb-3">
-                <h5 class="modal-title fw-bold text-dark"><i class="bi bi-lightning-charge-fill"></i> Configurar Evaluación Rápida</h5>
+                <h5 class="modal-title fw-bold text-dark">Configurar Evaluación Rápida</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             
