@@ -467,7 +467,9 @@ def eliminar_pregunta(id, id_grupo):
 # ================= SALAS FLASH (LÓGICA DEL PROFESOR) =================
 @app.route('/crear_sala', methods=['POST'])
 def crear_sala():
-    id_grupo = request.form['id_grupo'] 
+    id_grupo = request.form.get('id_grupo')
+    if not id_grupo:
+        return redirect(url_for('panel_maestro'))
     pin = f"CUT-{''.join(random.choices(string.ascii_uppercase + string.digits, k=4))}"
     
     conexion = obtener_conexion()
