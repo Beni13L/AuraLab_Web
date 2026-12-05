@@ -25,6 +25,10 @@
         .alert-warning { border-radius: 12px; border: 1px solid rgba(255,193,7,.5); background: linear-gradient(90deg, rgba(255,193,7,.16), rgba(255,193,7,.07)); color: #7a5b00; font-weight: 500; }
         .logo-simbolo { height: 46px; }
         .logo-nombre { height: 30px; }
+        .opt { padding: 6px 10px; border-radius: 8px; margin-bottom: 4px; }
+        .opt-correcta { background: rgba(25,135,84,.12); color: #146c43; font-weight: 600; }
+        .opt-mala { background: rgba(220,53,69,.10); color: #b02a37; font-weight: 600; }
+        .opt-gris { color: #6c757d; }
     </style>
 </head>
 <body>
@@ -45,12 +49,14 @@
             {% if publicado %}
             <h5 class="fw-bold text-white mb-3">Desglose de Preguntas</h5>
             {% for r in respuestas %}
-            <div class="card shadow-sm border-0 mb-3 p-3 {% if r.es_correcta %} border-start border-success border-5 {% else %} border-start border-danger border-5 {% endif %}">
+            <div class="card shadow-sm border-0 mb-3 p-3 {% if r.estado == 'correcta' %} border-start border-success border-5 {% elif r.estado == 'sin_responder' %} border-start border-warning border-5 {% else %} border-start border-danger border-5 {% endif %}">
                 <p class="fw-bold mb-2">{{ r.texto_pregunta }}</p>
-                <p class="small mb-1"><span class="text-muted">Tu respuesta:</span> <strong class="{% if r.es_correcta %} text-success {% else %} text-danger {% endif %}">{{ r.tu_respuesta_txt }}</strong></p>
-                {% if not r.es_correcta %}
-                <p class="small mb-0"><span class="text-muted">Correcta:</span> <strong class="text-success">{{ r.correcta_txt }}</strong></p>
-                {% endif %}
+                <ul class="list-unstyled mb-2">
+                    {% for o in r.opciones %}
+                    <li class="opt opt-{{ o.clase }}">{{ o.letra }}) {{ o.texto }}{% if o.marca %} <strong>{{ o.marca }}</strong>{% endif %}</li>
+                    {% endfor %}
+                </ul>
+                <p class="small mb-0 text-muted">{{ r.estado_txt }}</p>
             </div>
             {% endfor %}
             {% else %}

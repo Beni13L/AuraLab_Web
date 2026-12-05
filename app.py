@@ -695,19 +695,24 @@ def diagnostico_alumno(pin):
         aciertos = conteo['aciertos']
         total = conteo['total']
 
-        # Desglose con respuestas correctas: SOLO si está publicado
+        # Desglose con las 4 opciones: SOLO si está publicado. El LEFT JOIN trae
+        # tambien las preguntas sin contestar (no tienen fila en Respuestas_Flash).
         respuestas = []
         if publicado:
             cursor.execute("""
                 SELECT p.texto_pregunta, p.respuesta_correcta, r.respuesta_elegida, r.es_correcta,
                        p.opcion_a, p.opcion_b, p.opcion_c, p.opcion_d
-                FROM Respuestas_Flash r
-                JOIN Preguntas_Flash p ON r.id_pregunta_flash = p.id_pregunta_flash
-                WHERE r.codigo_sala = %s AND r.id_alumno = %s
-            """, (pin, id_usuario))
+                FROM Preguntas_Flash p
+                LEFT JOIN Respuestas_Flash r
+                       ON r.id_pregunta_flash = p.id_pregunta_flash
+                      AND r.codigo_sala = %s AND r.id_alumno = %s
+                WHERE p.codigo_sala = %s
+                ORDER BY p.id_pregunta_flash
+            """, (pin, id_usuario, pin))
             respuestas = cursor.fetchall()
-            # Texto completo de cada inciso: antes el alumno solo veia la letra
-            # (A/B/C/D) y no podia memorizar cual era la respuesta correcta.
+            # Las 4 opciones con su marca: correcta en verde, la que el alumno
+            # contesto mal en rojo, las demas en gris. Asi ve la respuesta
+            # completa y no solo la letra.
             for r in respuestas:
                 textos = {'A': r.get('opcion_a'), 'B': r.get('opcion_b'),
                           'C': r.get('opcion_c'), 'D': r.get('opcion_d')}
@@ -717,6 +722,28 @@ def diagnostico_alumno(pin):
                                          else (r.get('respuesta_elegida') or ''))
                 r['correcta_txt'] = (f"{letra_c}) {textos[letra_c] or ''}" if letra_c in textos
                                     else (r.get('respuesta_correcta') or ''))
+                r['opciones'] = []
+                for letra in ('A', 'B', 'C', 'D'):
+                    if letra == letra_c:
+                        clase, marca = 'correcta', '✓'
+                    elif letra == letra_e:
+                        clase, marca = 'mala', '✗'
+                    else:
+                        clase, marca = 'gris', ''
+                    r['opciones'].append({'letra': letra, 'texto': textos[letra] or '',
+                                          'clase': clase, 'marca': marca})
+                if not letra_e:
+                    r['estado'] = 'sin_responder'
+                    r['estado_txt'] = f"No la contestaste a tiempo · Correcta: {r['correcta_txt']}"
+                elif letra_e == 'TRAMPA':
+                    r['estado'] = 'trampa'
+                    r['estado_txt'] = f"Tu respuesta: TRAMPA · Correcta: {r['correcta_txt']}"
+                elif r.get('es_correcta'):
+                    r['estado'] = 'correcta'
+                    r['estado_txt'] = f"Tu respuesta: {r['tu_respuesta_txt']} ✓"
+                else:
+                    r['estado'] = 'incorrecta'
+                    r['estado_txt'] = f"Tu respuesta: {r['tu_respuesta_txt']} ✗ · Correcta: {r['correcta_txt']}"
     conexion.close()
     return render_template('diagnostico_alumno.html', pin=pin, respuestas=respuestas,
                            aciertos=aciertos, total=total, publicado=publicado)
