@@ -37,13 +37,34 @@
 
 <nav class="navbar navbar-dark mb-4">
     <div class="container-fluid px-4">
-        <a class="navbar-brand fw-bold" href="#"><img src="{{ url_for('static', filename='img/logo-simbolo.png') }}" alt="AuraLab" class="brand-simbolo"> <img src="{{ url_for('static', filename='img/logo-nombre-claro.png') }}" alt="AuraLab" class="brand-nombre"> <span class="text-white-50 fs-6 fw-normal">| Portal Docente</span></a>
+        <a class="navbar-brand fw-bold" href="/panel_maestro"><img src="{{ url_for('static', filename='img/logo-simbolo.png') }}" alt="AuraLab" class="brand-simbolo"> <img src="{{ url_for('static', filename='img/logo-nombre-claro.png') }}" alt="AuraLab" class="brand-nombre"> <span class="text-white-50 fs-6 fw-normal">| Portal Docente</span></a>
         <div class="text-light d-flex align-items-center">
-            <span class="me-4 text-white-50"><i class="bi bi-person-badge"></i> Prof. {{ nombre }}</span>
+            <button type="button" class="btn btn-link text-white-50 text-decoration-none me-3 p-0" data-bs-toggle="modal" data-bs-target="#modalPerfil"><i class="bi bi-person-badge"></i> Prof. {{ nombre }}</button>
             <a href="/logout" class="btn btn-outline-light btn-sm" style="border-radius: 8px;">Cerrar Sesión</a>
         </div>
     </div>
 </nav>
+    <!-- Modal Mi perfil (se abre desde el nombre del docente en la barra superior) -->
+    <div class="modal fade" id="modalPerfil" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 16px; overflow: hidden;">
+                <div class="modal-header text-white" style="background: linear-gradient(90deg, #0a7dff, #00c9b7); border: none;">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-person-badge"></i> Mi perfil</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="{{ url_for('static', filename='img/logo-simbolo.png') }}" alt="AuraLab" style="height: 52px;" class="mb-3">
+                    <p class="mb-2 text-start"><strong>Nombre:</strong> {{ nombre }}</p>
+                    <p class="mb-2 text-start"><strong>Rol:</strong> Docente</p>
+                    <p class="mb-0 text-start"><strong>Grupos creados:</strong> {{ grupos|length }}</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <a href="/logout" class="btn btn-outline-danger">Cerrar Sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
 <div class="container-fluid px-4">
     
