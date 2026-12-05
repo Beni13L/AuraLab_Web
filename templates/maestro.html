@@ -22,7 +22,8 @@
         .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 10px 22px rgba(10,125,255,.34); }
         .btn-light { border-radius: 10px; font-weight: 600; transition: transform .15s ease, box-shadow .15s ease; }
         .btn-light:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(13,27,62,.12); }
-        .sala-card { background: linear-gradient(135deg, #0a7dff 0%, #00c9b7 100%); color: white; box-shadow: 0 14px 34px rgba(10,125,255,.30); }
+        .sala-card { background: linear-gradient(135deg, #0a7dff 0%, #00c9b7 100%); color: white; box-shadow: 0 14px 34px rgba(10,125,255,.30); cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+        .sala-card:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(10,125,255,.38); }
         .sala-card h4 { letter-spacing: -.01em; }
         .sala-card .btn-light { box-shadow: 0 8px 20px rgba(13,27,62,.25); }
         .table th { color: #5a6b85; font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: .08em; }
@@ -70,11 +71,12 @@
     
     <div class="row mb-4">
         <div class="col-md-12">
-            <div class="card sala-card shadow-sm">
+            <div class="card sala-card shadow-sm" role="button" tabindex="0" title="Generar PIN de Clase" onclick="if(this.dataset.enviando||event.target.closest('form'))return;this.dataset.enviando='1';this.querySelector('form').requestSubmit();" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();if(!this.dataset.enviando){this.dataset.enviando='1';this.querySelector('form').requestSubmit();}}">
                 <div class="card-body d-flex justify-content-between align-items-center p-4">
                     <div>
                         <h4 class="fw-bold mb-1"><i class="bi bi-lightning-charge-fill text-warning"></i> Sala de Evaluación Interactiva</h4>
-                        <p class="mb-0 text-white-50">Genera un PIN temporal de acceso rápido para conectar a tus alumnos en tiempo real.</p>
+                        <p class="mb-1 text-white-50">Genera un PIN temporal de acceso rápido para conectar a tus alumnos en tiempo real.</p>
+                        <p class="mb-0 small" style="opacity:.75;">Haz clic en cualquier parte de la tarjeta para generar el PIN.</p>
                     </div>
                     <form action="/crear_sala" method="POST" class="m-0">
                         <button type="submit" class="btn btn-light btn-lg fw-bold text-dark px-4 shadow-sm" style="border-radius: 10px;">
